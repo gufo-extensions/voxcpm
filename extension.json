@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "voxcpm",
-  "version": "0.1.1",
-  "api_version": ">= 0.3.0",
+  "version": "0.2.0",
+  "api_version": ">= 0.3.24",
   "depends": [],
   "platforms": ["linux"],
   "entry": "voxcpm_register",
@@ -29,7 +29,7 @@
       "model_ids": ["voxcpm2"],
       "target": "gufo_voxcpm_tts",
       "entry": "voxcpm2_provider_register",
-      "serving": { "voices": true }
+      "serving": { "voices": true, "hardware_queues": 2 }
     }
   ],
   "models": [

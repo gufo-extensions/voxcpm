@@ -4,7 +4,7 @@ A community [Gufo](https://github.com/gufo-org/gufo) extension for
 [VoxCPM2](https://github.com/OpenBMB/VoxCPM), OpenBMB's tokenizer-free
 multilingual text-to-speech model, on AMD Strix Halo (`gfx1151`).
 
-> **Status:** 0.1.1 builds against Gufo 0.35.0 (extension API 0.3).
+> **Status:** 0.2.0 builds against Gufo 0.36.0 (extension API 0.3.24).
 > Speech synthesis runs through `gufo serve tts` with an automatic voice,
 > voice design and voice cloning, matches the reference implementation
 > ([quality](docs/models/voxcpm2/QUALITY.md)) and is 1.8–1.9 times as fast as
@@ -72,18 +72,22 @@ gufo serve tts --model "$MODEL" \
   the recording is mixed down and resampled to 16 kHz. A reference is encoded
   once and cached.
 - `seed` selects the diffusion noise; the same seed reproduces the audio
-  exactly. `max_new_tokens` caps the patches (6.25 per second); like the
+  exactly within one server (see the known limits). `max_new_tokens` caps the patches (6.25 per second); like the
   reference, generation also stops at 6 patches per text token plus 10, and a
   buffered request that reaches that cap is retried with the next seed, up to
   three attempts. Other sampling fields don't apply to VoxCPM2.
 - Streams (`response_format: pcm`, SSE) send every 160 ms patch as soon as it
   is decoded.
+- The provider asks `gufo serve tts` for two GPU hardware queues instead of
+  the one Gufo gives speech models, so that AudioVAE decodes a patch while
+  the generator computes the next. `GPU_MAX_HW_QUEUES`, set before starting
+  the server, still takes precedence.
 - Output is 48 kHz mono.
 
 ## Known limits
 
-- Speed: generation takes 0.19–0.21 s per second of audio with the Q8_0
-  file and 0.31 s with bfloat16 weights on Strix Halo, and the first audio
+- Speed: generation takes 0.18–0.20 s per second of audio with the Q8_0
+  file and 0.30 s with bfloat16 weights on Strix Halo, and the first audio
   arrives after 0.04–0.18 s ([benchmarks](docs/models/voxcpm2/BENCHMARKS.md)).
   That is 1.8–1.9 times as fast as audio.cpp with the same Q8_0 file and
   2.4–2.5 times with bfloat16 weights. The local DiT's products, with their
@@ -96,16 +100,19 @@ gufo serve tts --model "$MODEL" \
   file 9 times ([quality](docs/models/voxcpm2/QUALITY.md#end-of-speech)).
   Another `seed` gives another take.
 - One request runs at a time; Gufo queues the others.
-- `gufo serve tts` limits the GPU to one hardware queue for speech models;
-  set `GPU_MAX_HW_QUEUES=2` before starting it so that AudioVAE decodes
-  alongside generation (3–4 % faster,
-  [benchmarks](docs/models/voxcpm2/BENCHMARKS.md)).
 - The decoding parameters are the reference's defaults (10 Euler steps,
   guidance 2.0); Gufo's API has no fields for them.
 - Prompts of more than 128 rows (text tokens and reference patches) run on
   hipBLASLt, which reads bfloat16: with the Q8_0 file, each matrix of their
   prefill is first expanded to bfloat16 (rounded to 8 significant bits), so
   their prefill computes with slightly different weights than generation.
+- Products of more than 32 rows (bfloat16) or 128 rows (Q8_0), such as the
+  prefill of a prompt with a reference recording, use the hipBLASLt
+  algorithm the server timed as fastest, which can differ from one start to
+  the next. Such a take can then come out differently after a restart: on
+  Gufo 0.36.0 the cloned benchmark paragraph with the Q8_0 file was 16.64 s
+  long in three server starts and 17.12 s in a fourth
+  ([benchmarks](docs/models/voxcpm2/BENCHMARKS.md)).
 - Not implemented: the reference's optional text normalization and
   denoiser, LoRA adapters, VoxCPM 0.5B and 1.5.
 - The tokenizer follows `tokenizer.json` as transformers 4 applies it.
@@ -124,8 +131,9 @@ synthetic media, such as labeling duties, may apply where you publish it.
 
 ## Build with Gufo
 
-The extension needs extension API 0.3 (Gufo 0.34.0 or a later 0.3 release);
-`flake.nix` pins the revision it was built and tested with.
+The extension needs extension API 0.3.24 (Gufo 0.36.0 or a later 0.3
+release; 0.1.1 builds against Gufo 0.34.0 and 0.35.0); `flake.nix` pins the
+revision it was built and tested with.
 
 ```sh
 git clone https://github.com/gufo-org/gufo
@@ -156,6 +164,12 @@ times the product kernels at the model's shapes.
 
 ## Release history
 
+- 0.2.0 (2026-11-24): builds against Gufo 0.36.0 (`4a7d8c6d`) and needs
+  extension API 0.3.24; Gufo 0.35.0 and earlier keep 0.1.1. The provider
+  declares two hardware queues, so `gufo serve tts` decodes AudioVAE
+  alongside generation without `GPU_MAX_HW_QUEUES`: 4–5 % faster with the
+  Q8_0 file, 3–4 % with bfloat16 weights
+  ([benchmarks](docs/models/voxcpm2/BENCHMARKS.md)). Synthesis is unchanged.
 - 0.1.1 (2026-11-18): `flake.nix` pins Gufo 0.35.0 (`0260e116`), whose TTS
   suite takes the sample rate from the server; the tests and the suite pass
   unchanged. `gufo model install voxcpm2` (or `voxcpm2-q8`) installs the

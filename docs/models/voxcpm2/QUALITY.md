@@ -2,9 +2,9 @@
 
 As of November 12, 2026: Gufo `f01a4570`, ROCm 10.1, Strix Halo, the
 `openbmb/VoxCPM2` checkpoint and audio.cpp's GGUFs, the extension's
-`gpu-test` build. On Gufo 0.34.0 (`2845939b`, November 13) and on Gufo
-0.35.0 (`0260e116`, the revision `flake.nix` pins; November 17) the
-extension's 11 tests pass unchanged.
+`gpu-test` build. On Gufo 0.34.0 (`2845939b`, November 13), Gufo 0.35.0
+(`0260e116`, November 17) and Gufo 0.36.0 (`4a7d8c6d`, the revision
+`flake.nix` pins; November 24) the extension's 11 tests pass unchanged.
 
 ## Against the reference implementation
 
@@ -105,7 +105,7 @@ instead of "The".
 
 `tests/functional/model_services.py tts` checks `gufo serve tts` end to end
 (intelligibility through Qwen3-ASR, seeded replay, PCM, WAV and SSE equality,
-concurrent requests, rejections, cancellation). On Gufo 0.35.0 the `base`
+concurrent requests, rejections, cancellation). On Gufo 0.35.0 and 0.36.0 the `base`
 variant (a cloned preset voice from the suite's recording) and the `design`
 variant pass all 11 checks unchanged, with the Hugging Face weights and with
 `voxcpm2-q8_0.gguf`. Gufo 0.34.0's suite expects 24 kHz audio and accepts

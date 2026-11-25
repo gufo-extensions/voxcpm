@@ -61,14 +61,30 @@ and memory after the requests:
 - Repeated requests return identical audio on both servers. Gufo's PCM
   stream equals its WAV; audio.cpp's streaming model differs from its
   offline one, so its PCM doesn't.
-- `gufo serve tts` caps the HIP runtime at one hardware queue
-  (`GPU_MAX_HW_QUEUES=1`) unless the variable is set. AudioVAE's stream then
-  shares the queue with the generator instead of decoding alongside it. With
-  `GPU_MAX_HW_QUEUES=2` set before starting the server, the RTFs are
+- The tables above were measured with one hardware queue, which Gufo gave
+  speech models then (`GPU_MAX_HW_QUEUES=1`): AudioVAE's stream shared the
+  queue with the generator instead of decoding alongside it. With
+  `GPU_MAX_HW_QUEUES=2` set before starting the server, the RTFs were
   0.185–0.197 with Q8_0 and 0.294–0.304 with bfloat16
   ([artifacts/gufo-q8_0-queues2.json](artifacts/gufo-q8_0-queues2.json),
   [artifacts/gufo-queues2.json](artifacts/gufo-queues2.json)), close to
   the 0.182 and 0.293 of `voxcpm_synthesize` for the same models and build.
+- Since 0.2.0 the provider declares two hardware queues
+  (`serving.hardware_queues`, extension API 0.3.24), so `gufo serve tts`
+  decodes alongside generation without the variable. On Gufo 0.36.0
+  (`4a7d8c6d`, November 24, EC profile `balanced`, package power 85 W
+  median), 0.2.0 installed as a module, with the variable set to 1 and
+  without it in turn: Q8_0 0.192–0.206 with one queue against 0.183–0.197
+  with the declared two (4–5 % faster, two runs each), bfloat16 0.306–0.315
+  against 0.295–0.304 (3–4 %, one run each). The first audio of the SSE
+  stream is unchanged
+  ([artifacts/gufo-036-queues.json](artifacts/gufo-036-queues.json),
+  [artifacts/thermal-036-queues.log](artifacts/thermal-036-queues.log)).
+  Each server repeated its audio exactly, and every server gave the same
+  lengths except one: in the fourth Q8_0 start (one queue) the cloned
+  paragraph was 17.12 s long instead of 16.64 s. Its prefill runs on
+  hipBLASLt with the algorithm each server times as fastest, which can
+  differ between starts (README, known limits).
 - The products run on the matrix cores where they read 8-bit weights or the
   DiT's 22 rows; a DiT layer with Q8_0 reads its weights at 72 % of a plain
   read's rate ([experiments](EXPERIMENTS.md)).

@@ -1,0 +1,435 @@
+{
+ "gufo": "4a7d8c6d (0.36.0), release build without built-in extensions",
+ "extension": "voxcpm 0.2.0 installed as a module",
+ "ec_profile": "balanced",
+ "order": [
+  "q8-A1",
+  "q8-B1",
+  "q8-B2",
+  "q8-A2",
+  "bf16-B1",
+  "bf16-A1"
+ ],
+ "runs": {
+  "q8-A1": {
+   "server": "gufo",
+   "paragraph": "When the first light reaches the harbor, speak gently, with quiet confidence and a warm, resonant tone. The boats are still resting beside the old wooden pier, and the town is slowly waking to another bright morning.",
+   "variants": {
+    "short": {
+     "first_request_seconds": 0.649333811015822,
+     "wav_seconds": 0.6457560379058123,
+     "wav_runs": [
+      0.6449421349680051,
+      0.6461584150092676,
+      0.6457560379058123
+     ],
+     "audio_seconds": 3.36,
+     "rtf": 0.19218929699577747,
+     "repeatable": true,
+     "first_pcm_seconds": 0.042627393966540694,
+     "complete_pcm_seconds": 0.646336019039154,
+     "pcm_equals_wav": true
+    },
+    "auto": {
+     "first_request_seconds": 2.727864268934354,
+     "wav_seconds": 2.7581279469886795,
+     "wav_runs": [
+      2.739976570941508,
+      2.7581279469886795,
+      2.760463100974448
+     ],
+     "audio_seconds": 14.24,
+     "rtf": 0.19368876032223872,
+     "repeatable": true,
+     "first_pcm_seconds": 0.05144979397300631,
+     "complete_pcm_seconds": 2.7725104759447277,
+     "pcm_equals_wav": true
+    },
+    "design": {
+     "first_request_seconds": 3.229659602046013,
+     "wav_seconds": 3.2341423450270668,
+     "wav_runs": [
+      3.229720819974318,
+      3.2376375909661874,
+      3.2341423450270668
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.19435951592710737,
+     "repeatable": true,
+     "first_pcm_seconds": 0.05445964599493891,
+     "complete_pcm_seconds": 3.2549341139383614,
+     "pcm_equals_wav": true
+    },
+    "clone": {
+     "first_request_seconds": 4.0960302139865234,
+     "wav_seconds": 3.4051071549765766,
+     "wav_runs": [
+      3.408268580911681,
+      3.4047286179848015,
+      3.4051071549765766
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.20463384344811156,
+     "repeatable": true,
+     "first_pcm_seconds": 0.17090538202319294,
+     "complete_pcm_seconds": 3.422176116029732,
+     "pcm_equals_wav": true
+    }
+   },
+   "ready_seconds": 6.500627330970019,
+   "resident_bytes": 367104000,
+   "gpu_bytes": 4262600704,
+   "setting": "q8_0, GPU_MAX_HW_QUEUES=1"
+  },
+  "q8-B1": {
+   "server": "gufo",
+   "paragraph": "When the first light reaches the harbor, speak gently, with quiet confidence and a warm, resonant tone. The boats are still resting beside the old wooden pier, and the town is slowly waking to another bright morning.",
+   "variants": {
+    "short": {
+     "first_request_seconds": 0.623887125053443,
+     "wav_seconds": 0.6162063259398565,
+     "wav_runs": [
+      0.616727359010838,
+      0.6152735759969801,
+      0.6162063259398565
+     ],
+     "audio_seconds": 3.36,
+     "rtf": 0.18339473986305252,
+     "repeatable": true,
+     "first_pcm_seconds": 0.0430223309667781,
+     "complete_pcm_seconds": 0.6188455489464104,
+     "pcm_equals_wav": true
+    },
+    "auto": {
+     "first_request_seconds": 2.6215906490106136,
+     "wav_seconds": 2.6545255999080837,
+     "wav_runs": [
+      2.6547716530039907,
+      2.653247141977772,
+      2.6545255999080837
+     ],
+     "audio_seconds": 14.24,
+     "rtf": 0.18641331460028676,
+     "repeatable": true,
+     "first_pcm_seconds": 0.051991517073474824,
+     "complete_pcm_seconds": 2.6640382690820843,
+     "pcm_equals_wav": true
+    },
+    "design": {
+     "first_request_seconds": 3.108248569071293,
+     "wav_seconds": 3.1078815110959113,
+     "wav_runs": [
+      3.1078815110959113,
+      3.107404606998898,
+      3.109023984055966
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.18677172542643697,
+     "repeatable": true,
+     "first_pcm_seconds": 0.05443632695823908,
+     "complete_pcm_seconds": 3.1232210779562593,
+     "pcm_equals_wav": true
+    },
+    "clone": {
+     "first_request_seconds": 3.973222126951441,
+     "wav_seconds": 3.2792780159506947,
+     "wav_runs": [
+      3.279263947973959,
+      3.2802177460398525,
+      3.2792780159506947
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.19707199615088308,
+     "repeatable": true,
+     "first_pcm_seconds": 0.17324586503673345,
+     "complete_pcm_seconds": 3.2971546910703182,
+     "pcm_equals_wav": true
+    }
+   },
+   "ready_seconds": 6.297285691020079,
+   "resident_bytes": 379588608,
+   "gpu_bytes": 4262678528,
+   "setting": "q8_0, declared cap 2"
+  },
+  "q8-B2": {
+   "server": "gufo",
+   "paragraph": "When the first light reaches the harbor, speak gently, with quiet confidence and a warm, resonant tone. The boats are still resting beside the old wooden pier, and the town is slowly waking to another bright morning.",
+   "variants": {
+    "short": {
+     "first_request_seconds": 0.6215803090017289,
+     "wav_seconds": 0.6161090000532568,
+     "wav_runs": [
+      0.6164665869437158,
+      0.6161090000532568,
+      0.6143103579524904
+     ],
+     "audio_seconds": 3.36,
+     "rtf": 0.18336577382537403,
+     "repeatable": true,
+     "first_pcm_seconds": 0.042821667972020805,
+     "complete_pcm_seconds": 0.6185789379524067,
+     "pcm_equals_wav": true
+    },
+    "auto": {
+     "first_request_seconds": 2.6224750699475408,
+     "wav_seconds": 2.6564254290424287,
+     "wav_runs": [
+      2.656486455933191,
+      2.6564254290424287,
+      2.6562713829334825
+     ],
+     "audio_seconds": 14.24,
+     "rtf": 0.18654672956758628,
+     "repeatable": true,
+     "first_pcm_seconds": 0.05229764699470252,
+     "complete_pcm_seconds": 2.6667742599966004,
+     "pcm_equals_wav": true
+    },
+    "design": {
+     "first_request_seconds": 3.1122785271145403,
+     "wav_seconds": 3.110042770043947,
+     "wav_runs": [
+      3.1102438839152455,
+      3.110042770043947,
+      3.109048871905543
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.1869016087766795,
+     "repeatable": true,
+     "first_pcm_seconds": 0.054191604955121875,
+     "complete_pcm_seconds": 3.124194016912952,
+     "pcm_equals_wav": true
+    },
+    "clone": {
+     "first_request_seconds": 3.9757221549516544,
+     "wav_seconds": 3.28000638296362,
+     "wav_runs": [
+      3.2844249580521137,
+      3.28000638296362,
+      3.2783314880216494
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.19711576820694832,
+     "repeatable": true,
+     "first_pcm_seconds": 0.17199174698907882,
+     "complete_pcm_seconds": 3.29156286502257,
+     "pcm_equals_wav": true
+    }
+   },
+   "ready_seconds": 6.1952555439202115,
+   "resident_bytes": 379645952,
+   "gpu_bytes": 4262670336,
+   "setting": "q8_0, declared cap 2"
+  },
+  "q8-A2": {
+   "server": "gufo",
+   "paragraph": "When the first light reaches the harbor, speak gently, with quiet confidence and a warm, resonant tone. The boats are still resting beside the old wooden pier, and the town is slowly waking to another bright morning.",
+   "variants": {
+    "short": {
+     "first_request_seconds": 0.6509094689972699,
+     "wav_seconds": 0.6459094429155812,
+     "wav_runs": [
+      0.6450970890000463,
+      0.6469506690045819,
+      0.6459094429155812
+     ],
+     "audio_seconds": 3.36,
+     "rtf": 0.19223495324868486,
+     "repeatable": true,
+     "first_pcm_seconds": 0.04339116904884577,
+     "complete_pcm_seconds": 0.6465681920526549,
+     "pcm_equals_wav": true
+    },
+    "auto": {
+     "first_request_seconds": 2.7451988310785964,
+     "wav_seconds": 2.7673808640101925,
+     "wav_runs": [
+      2.7680439320392907,
+      2.7673808640101925,
+      2.767231608973816
+     ],
+     "audio_seconds": 14.24,
+     "rtf": 0.19433854382094048,
+     "repeatable": true,
+     "first_pcm_seconds": 0.05255839799065143,
+     "complete_pcm_seconds": 2.786181638017297,
+     "pcm_equals_wav": true
+    },
+    "design": {
+     "first_request_seconds": 3.2392710770945996,
+     "wav_seconds": 3.2426246169488877,
+     "wav_runs": [
+      3.239819139940664,
+      3.2426246169488877,
+      3.2472478359704837
+     ],
+     "audio_seconds": 16.64,
+     "rtf": 0.19486926784548603,
+     "repeatable": true,
+     "first_pcm_seconds": 0.0542891810182482,
+     "complete_pcm_seconds": 3.2645931480219588,
+     "pcm_equals_wav": true
+    },
+    "clone": {
+     "first_request_seconds": 4.2224913409445435,
+     "wav_seconds": 3.5225388280814514,
+     "wav_runs": [
+      3.5210662368917838,
+      3.5225388280814514,
+      3.5263044059975073
+     ],
+     "audio_seconds": 17.12,
+     "rtf": 0.20575577266830905,
+     "repeatable": true,
+     "first_pcm_seconds": 0.17935819493141025,
+     "complete_pcm_seconds": 3.5376862719422206,
+     "pcm_equals_wav": true
+    }
+   },
+   "ready_seconds": 6.298264809069224,
+   "resident_bytes": 359292928,
+   "gpu_bytes": 4262608896,
+   "setting": "q8_0, GPU_MAX_HW_QUEUES=1"
+  },
+  "bf16-B1": {
+   "server": "gufo",
+   "paragraph": "When the first light reaches the harbor, speak gently, with quiet confidence and a warm, resonant tone. The boats are still resting beside the old wooden pier, and the town is slowly waking to another bright morning.",
+   "variants": {
+    "short": {
+     "first_request_seconds": 0.9127329740440473,
+     "wav_seconds": 0.910507716005668,
+     "wav_runs": [
+      0.9109843210317194,
+      0.909860347979702,
+      0.910507716005668
+     ],
+     "audio_seconds": 3.04,
+     "rtf": 0.29950911710712763,
+     "repeatable": true,
+     "first_pcm_seconds": 0.07876458996906877,
+     "complete_pcm_seconds": 0.9105361149413511,
+     "pcm_equals_wav": true
+    },
+    "auto": {
+     "first_request_seconds": 4.0489390270086005,
+     "wav_seconds": 4.055841380031779,
+     "wav_runs": [
+      4.057094849064015,
+      4.054696507984772,
+      4.055841380031779
+     ],
+     "audio_seconds": 13.76,
+     "rtf": 0.2947559142464956,
+     "repeatable": true,
+     "first_pcm_seconds": 0.09941768401768059,
+     "complete_pcm_seconds": 4.059767262078822,
+     "pcm_equals_wav": true
+    },
+    "design": {
+     "first_request_seconds": 4.7670539249666035,
+     "wav_seconds": 4.771605415036902,
+     "wav_runs": [
+      4.770248778979294,
+      4.772878423915245,
+      4.771605415036902
+     ],
+     "audio_seconds": 16.16,
+     "rtf": 0.29527261231664,
+     "repeatable": true,
+     "first_pcm_seconds": 0.10375258198473603,
+     "complete_pcm_seconds": 4.778043434023857,
+     "pcm_equals_wav": true
+    },
+    "clone": {
+     "first_request_seconds": 5.212926369975321,
+     "wav_seconds": 4.574028696981259,
+     "wav_runs": [
+      4.574028696981259,
+      4.574833140010014,
+      4.572930743102916
+     ],
+     "audio_seconds": 15.04,
+     "rtf": 0.3041242484694986,
+     "repeatable": true,
+     "first_pcm_seconds": 0.18986183090601116,
+     "complete_pcm_seconds": 4.579297173884697,
+     "pcm_equals_wav": true
+    }
+   },
+   "ready_seconds": 8.553113961941563,
+   "resident_bytes": 339288064,
+   "gpu_bytes": 6221352960,
+   "setting": "bf16, declared cap 2"
+  },
+  "bf16-A1": {
+   "server": "gufo",
+   "paragraph": "When the first light reaches the harbor, speak gently, with quiet confidence and a warm, resonant tone. The boats are still resting beside the old wooden pier, and the town is slowly waking to another bright morning.",
+   "variants": {
+    "short": {
+     "first_request_seconds": 0.9450883340323344,
+     "wav_seconds": 0.9424486299976707,
+     "wav_runs": [
+      0.9424486299976707,
+      0.9433951789978892,
+      0.9412085609510541
+     ],
+     "audio_seconds": 3.04,
+     "rtf": 0.3100159967097601,
+     "repeatable": true,
+     "first_pcm_seconds": 0.08042758598458022,
+     "complete_pcm_seconds": 0.9439330019522458,
+     "pcm_equals_wav": true
+    },
+    "auto": {
+     "first_request_seconds": 4.201169529929757,
+     "wav_seconds": 4.205485877930187,
+     "wav_runs": [
+      4.214284470072016,
+      4.2053618429927155,
+      4.205485877930187
+     ],
+     "audio_seconds": 13.76,
+     "rtf": 0.3056312411286473,
+     "repeatable": true,
+     "first_pcm_seconds": 0.10138917900621891,
+     "complete_pcm_seconds": 4.21208501199726,
+     "pcm_equals_wav": true
+    },
+    "design": {
+     "first_request_seconds": 4.944850911037065,
+     "wav_seconds": 4.946822256082669,
+     "wav_runs": [
+      4.946822256082669,
+      4.949583624955267,
+      4.944558160961606
+     ],
+     "audio_seconds": 16.16,
+     "rtf": 0.30611523861897705,
+     "repeatable": true,
+     "first_pcm_seconds": 0.1039018559968099,
+     "complete_pcm_seconds": 4.95699994196184,
+     "pcm_equals_wav": true
+    },
+    "clone": {
+     "first_request_seconds": 5.382309111999348,
+     "wav_seconds": 4.737824751995504,
+     "wav_runs": [
+      4.737824751995504,
+      4.737353147007525,
+      4.74200278497301
+     ],
+     "audio_seconds": 15.04,
+     "rtf": 0.31501494361672233,
+     "repeatable": true,
+     "first_pcm_seconds": 0.19071146298665553,
+     "complete_pcm_seconds": 4.749063724069856,
+     "pcm_equals_wav": true
+    }
+   },
+   "ready_seconds": 8.7660095380852,
+   "resident_bytes": 318828544,
+   "gpu_bytes": 6221545472,
+   "setting": "bf16, GPU_MAX_HW_QUEUES=1"
+  }
+ }
+}
