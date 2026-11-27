@@ -112,3 +112,13 @@ and the `design` variant pass all 11 checks unchanged, with the Hugging Face
 weights and with `voxcpm2-q8_0.gguf`. Gufo 0.34.0's suite expects 24 kHz audio and accepts
 only a model directory; it passed the same checks in a copy with 48 kHz
 expected and a GGUF file allowed.
+
+The suite clones only with a transcript. Up to 0.2.1, cloning without one
+failed over HTTP with 500: Gufo marks it `speaker_embedding_only` (a preset
+without a transcript, or `voice_clone_mode` in the request), and the runner
+rejected that flag. With 0.2.2 on Gufo 0.37.0 and the Q8_0 file (November
+27, seed 7), a preset without a transcript and two requests with
+`"voice_clone_mode": "speaker_embedding_only"`, one of them with
+`reference_text`, return the same WAV, and Nemotron ASR hears the sentence
+in it word for word. A preset with a transcript and a request with
+`reference_text` return the same WAV as each other and as with 0.2.1.

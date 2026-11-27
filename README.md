@@ -4,7 +4,7 @@ A community [Gufo](https://github.com/gufo-org/gufo) extension for
 [VoxCPM2](https://github.com/OpenBMB/VoxCPM), OpenBMB's tokenizer-free
 multilingual text-to-speech model, on AMD Strix Halo (`gfx1151`).
 
-> **Status:** 0.2.1 builds against Gufo 0.37.0 (extension API 0.3.24).
+> **Status:** 0.2.2 builds against Gufo 0.37.0 (extension API 0.3.24).
 > Speech synthesis runs through `gufo serve tts` with an automatic voice,
 > voice design and voice cloning, matches the reference implementation
 > ([quality](docs/models/voxcpm2/QUALITY.md)) and is 1.8–1.9 times as fast as
@@ -66,11 +66,15 @@ gufo serve tts --model "$MODEL" \
   "slightly faster, cheerful tone"); it is put in parentheses before the
   text, as the reference does.
 - **Cloning:** a preset (`--voice NAME=WAV`) or `reference_audio`. Without a
-  transcript the recording conditions the voice in isolation; with one
-  (`--voice-text` or `reference_text`) it is also continued, which the
-  reference calls ultimate cloning. Any sample rate and channel count works:
-  the recording is mixed down and resampled to 16 kHz. A reference is encoded
-  once and cached.
+  transcript the recording conditions the voice in isolation: a preset
+  without `--voice-text` and without a `.txt` beside the WAV, or
+  `reference_audio` with `"voice_clone_mode": "speaker_embedding_only"`,
+  which Gufo requires for a request without `reference_text` (VoxCPM2 has
+  no speaker embedding; a `reference_text` sent along is not used). With a
+  transcript (`--voice-text`, the `.txt` or `reference_text`) the recording
+  is also continued, which the reference calls ultimate cloning. Any sample
+  rate and channel count works: the recording is mixed down and resampled
+  to 16 kHz. A reference is encoded once and cached.
 - `seed` selects the diffusion noise; the same seed reproduces the audio
   exactly within one server (see the known limits). `max_new_tokens` caps the patches (6.25 per second); like the
   reference, generation also stops at 6 patches per text token plus 10, and a
@@ -164,6 +168,12 @@ times the product kernels at the model's shapes.
 
 ## Release history
 
+- 0.2.2 (2026-11-27): cloning without a transcript works over HTTP. Gufo
+  marks such a clone `speaker_embedding_only` (a preset without a
+  transcript, or `voice_clone_mode` in the request), and the runner
+  rejected that flag, so `gufo serve tts` answered 500; it now conditions
+  on the recording alone. Cloning with a transcript and the other modes are
+  unchanged.
 - 0.2.1 (2026-11-26): `flake.nix` pins Gufo 0.37.0 (`684b716a`); the
   tests and Gufo's TTS suite pass on it. The extension's code is unchanged.
 - 0.2.0 (2026-11-24): builds against Gufo 0.36.0 (`4a7d8c6d`) and needs

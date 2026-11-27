@@ -32,11 +32,6 @@ std::uint64_t Fingerprint(const ext::TtsAudioBuffer& audio,
   return hash;
 }
 
-void SetError(std::string* error, std::string message) {
-  if (error != nullptr)
-    *error = std::move(message);
-}
-
 class VoxCpm2Runner final : public ext::TtsRunner {
 public:
   explicit VoxCpm2Runner(std::unique_ptr<Synthesizer> synthesizer)
@@ -45,12 +40,6 @@ public:
   bool Synthesize(const ext::SynthesisRequest& request,
                   const ext::CancellationCheck& is_cancelled,
                   ext::SynthesisResult* result, std::string* error) override {
-    if (request.speaker_embedding_only) {
-      SetError(error,
-               "VoxCPM2 clones a voice from its recording; send the reference "
-               "audio instead of speaker_embedding_only");
-      return false;
-    }
     SynthesisOptions options;
     options.text = request.text;
     options.instruct = request.instruct;
@@ -115,11 +104,16 @@ private:
   };
 
   /// The request's reference voice, encoded once per recording and
-  /// transcript.
+  /// transcript. Gufo marks a clone without a transcript as
+  /// speaker_embedding_only (a preset without one, or `voice_clone_mode` in
+  /// the request). VoxCPM2 has no speaker embedding; its nearest mode
+  /// conditions on the recording alone, without continuing it, so a
+  /// transcript sent along is not used.
   const ReferenceVoice* Reference(const ext::SynthesisRequest& request,
                                   std::string* error) {
-    const std::uint64_t key =
-        Fingerprint(request.reference_audio, request.reference_text);
+    const std::string transcript =
+        request.speaker_embedding_only ? std::string() : request.reference_text;
+    const std::uint64_t key = Fingerprint(request.reference_audio, transcript);
     for (auto it = cache_.begin(); it != cache_.end(); ++it) {
       if (it->key == key) {
         CachedVoice hit = *it;
@@ -131,8 +125,8 @@ private:
     auto voice = std::make_shared<ReferenceVoice>();
     const ext::TtsAudioBuffer& audio = request.reference_audio;
     if (!synthesizer_->CloneVoice(audio.samples, audio.channels,
-                                  audio.sample_rate, request.reference_text,
-                                  voice.get(), error))
+                                  audio.sample_rate, transcript, voice.get(),
+                                  error))
       return nullptr;
     cache_.push_front({key, std::move(voice)});
     if (cache_.size() > kCachedVoices)
