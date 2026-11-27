@@ -4,7 +4,7 @@ A community [Gufo](https://github.com/gufo-org/gufo) extension for
 [VoxCPM2](https://github.com/OpenBMB/VoxCPM), OpenBMB's tokenizer-free
 multilingual text-to-speech model, on AMD Strix Halo (`gfx1151`).
 
-> **Status:** 0.2.0 builds against Gufo 0.36.0 (extension API 0.3.24).
+> **Status:** 0.2.1 builds against Gufo 0.37.0 (extension API 0.3.24).
 > Speech synthesis runs through `gufo serve tts` with an automatic voice,
 > voice design and voice cloning, matches the reference implementation
 > ([quality](docs/models/voxcpm2/QUALITY.md)) and is 1.8–1.9 times as fast as
@@ -164,6 +164,8 @@ times the product kernels at the model's shapes.
 
 ## Release history
 
+- 0.2.1 (2026-11-26): `flake.nix` pins Gufo 0.37.0 (`684b716a`); the
+  tests and Gufo's TTS suite pass on it. The extension's code is unchanged.
 - 0.2.0 (2026-11-24): builds against Gufo 0.36.0 (`4a7d8c6d`) and needs
   extension API 0.3.24; Gufo 0.35.0 and earlier keep 0.1.1. The provider
   declares two hardware queues, so `gufo serve tts` decodes AudioVAE

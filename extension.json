@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "voxcpm",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "api_version": ">= 0.3.24",
   "depends": [],
   "platforms": ["linux"],
